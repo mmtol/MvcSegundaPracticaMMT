@@ -1,0 +1,27 @@
+﻿@model List<Comic>
+
+<h1>Comics</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id Comic</th>
+            <th>Nombre</th>
+            <th>Imagen</th>
+            <th>Descripcion</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Comic comic in Model)
+        {
+            <tr>
+                <td>@comic.IdComic</td>
+                <td>@comic.Nombre</td>
+                <td><img src="@comic.Imagen" style="width:50px"/></td>
+                <td>@comic.Descripcion</td>
+                <td><a asp-controller="Comics" asp-action="Details" asp-route-idcomic="@comic.IdComic">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
